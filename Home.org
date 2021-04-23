@@ -6,34 +6,39 @@ The main entrance of the project is =genesis_cg_tools/src/aa_2_cg.jl=.  Here in 
 
 ** Installation
 
-The project is hosted on Github: [[https://github.com/noinil/genesis_cg_tools.git][https://github.com/noinil/genesis_cg_tools.git]] and also included as a part of GENESIS 1.7 (to be released).  Please use your favorite method to download the code.
+   The project is hosted on Github: [[https://github.com/noinil/genesis_cg_tools.git][https://github.com/noinil/genesis_cg_tools.git]] and also included as a part of GENESIS 1.7 (to be released).  Please use your favorite method to download the code.
 
 *** Dependencies
 
-The main programming language of this project is =julia=.  Therefore, you have to first [[https://julialang.org/][download and install julia]].  You also have to install some dependencies by running ~genesis_cg_tools/opt/dependency.jl~.
+    The main programming language of this project is =julia=.  Therefore, you have to first [[https://julialang.org/][download and install julia]].  You also have to install some dependencies by running ~genesis_cg_tools/opt/dependency.jl~.
 
 ** Basic Usage
 
-*** Information Flow
-
-TODO: add a figure here.
-
-Basically, the project reads in experimental data (mainly structural information) and generates the CG topology and coordinate files that GENESIS can understand.
-
-*** Command Line
-
-As the simplest example, assume that we have an all-(heavy)-atom PDB file for a protein, =prot.pdb=, and run the following command:
-#+begin_src bash
-genesis_cg_tools/src/aa_2_cg.jl prot.pdb
-#+end_src
-this will generate three files:
-+ =prot_cg.gro=: the structure file that contains the coordinates of the CG particles;
-+ =prot_cg.top=: the topology file that contains molecule information;
-+ =prot_cg.itp=: the topology file that contains detailed atom and interaction information.
-These files are in the [[https://manual.gromacs.org/documentation/current/reference-manual/topologies/topology-file-formats.html#][Gromacs format]].  You can find a detailed description of the file format from the [[https://github.com/noinil/genesis_cg_tools/wiki/File-formats][File Format]] section.
-
-
 *** Help
 
-Please never forget to get help by running ~genesis_cg_tools/src/aa_2_cg.jl -h~, which prints out the basic usage information and a full list of arguments.
+    Please never forget to get help by running ~genesis_cg_tools/src/aa_2_cg.jl -h~, which prints out the basic usage information and a full list of arguments.
 
+*** Information Flow
+
+    TODO: add a figure here.
+
+    Basically, the project reads experimental data (mainly structural information) and generates the CG topology and coordinate files that GENESIS can understand.
+
+*** Get Started
+
+    As the simplest example, assume that we have an all-(heavy)-atom PDB file for a protein, =prot.pdb=, and run the following command:
+    #+begin_src bash
+      genesis_cg_tools/src/aa_2_cg.jl prot.pdb
+    #+end_src
+    this will generate three files:
+    + =prot_cg.gro=: the structure file that contains the coordinates of the CG particles;
+    + =prot_cg.top=: the topology file that contains molecule information;
+    + =prot_cg.itp=: the topology file that contains detailed atom and interaction information.
+    These files are in the [[https://manual.gromacs.org/documentation/current/reference-manual/topologies/topology-file-formats.html#][Gromacs format]] with some augments specific for GENESIS.  You can find a detailed description of the structure of these [[https://github.com/noinil/genesis_cg_tools/wiki/File-formats][File Formats]].
+
+*** Arguments
+
+    =aa_2_cg.jl= accepts arguments either from the command-line or written in a
+    =toml=-format configuration file.  For example, with the "~-v~" (or
+    "~--verbose~") option, more information will be printed to the standard
+    output.
