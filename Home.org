@@ -1,6 +1,6 @@
 Welcome to the =genesis_cg_tools= wiki!
 
-The project is to help you prepare molecular dynamics (MD) files for running simulations with the software GENESIS.
+The project is to help you prepare molecular dynamics (MD) files for running coarse-grained (CG) simulations with the software GENESIS.
 
 The main entrance of the project is =genesis_cg_tools/src/aa_2_cg.jl=.  Here in this wiki, we introduce the common usage of this tool and explain every command line argument.
 
@@ -18,7 +18,22 @@ The main programming language of this project is =julia=.  Therefore, you have t
 
 TODO: add a figure here.
 
-*** Help Information
+Basically, the project reads in experimental data (mainly structural information) and generates the CG topology and coordinate files that GENESIS can understand.
 
-Please never forget to get help by running ~genesis_cg_tools/src/aa_2_cg.jl -h~, which prints out the basic usage information and a full list of all arguments.
+*** Command Line
+
+As the simplest example, assume that we have an all-(heavy)-atom PDB file for a protein, =prot.pdb=, and run the following command:
+#+begin_src bash
+genesis_cg_tools/src/aa_2_cg.jl prot.pdb
+#+end_src
+this will generate three files:
++ =prot_cg.gro=: the structure file that contains the coordinates of the CG particles;
++ =prot_cg.top=: the topology file that contains molecule information;
++ =prot_cg.itp=: the topology file that contains detailed atom and interaction information.
+Basically, we use the [[https://manual.gromacs.org/documentation/current/reference-manual/topologies/topology-file-formats.html#][Gromacs format]] for the topology and structure files.  
+
+
+*** Help
+
+Please never forget to get help by running ~genesis_cg_tools/src/aa_2_cg.jl -h~, which prints out the basic usage information and a full list of arguments.
 
