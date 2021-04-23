@@ -30,7 +30,7 @@ this will generate three files:
 + =prot_cg.gro=: the structure file that contains the coordinates of the CG particles;
 + =prot_cg.top=: the topology file that contains molecule information;
 + =prot_cg.itp=: the topology file that contains detailed atom and interaction information.
-These files are in the [[https://manual.gromacs.org/documentation/current/reference-manual/topologies/topology-file-formats.html#][Gromacs format]].  You can find a detailed description of the file format from the [[file:File-formats.org::TODO: add descriptions of the file formats.][File Format]] section.
+These files are in the [[https://manual.gromacs.org/documentation/current/reference-manual/topologies/topology-file-formats.html#][Gromacs format]].  You can find a detailed description of the file format from the [[https://github.com/noinil/genesis_cg_tools/wiki/File-formats][File Format]] section.
 
 
 *** Help
