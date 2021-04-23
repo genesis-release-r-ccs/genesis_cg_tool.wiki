@@ -1,0 +1,24 @@
+Welcome to the =genesis_cg_tools= wiki!
+
+The project is to help you prepare molecular dynamics (MD) files for running simulations with the software GENESIS.
+
+The main entrance of the project is =genesis_cg_tools/src/aa_2_cg.jl=.  Here in this wiki, we introduce the common usage of this tool and explain every command line argument.
+
+** Installation
+
+The project is hosted on Github: [[https://github.com/noinil/genesis_cg_tools.git][https://github.com/noinil/genesis_cg_tools.git]] and also included as a part of GENESIS 1.7 (to be released).  Please use your favorite method to download the code.
+
+*** Dependencies
+
+The main programming language of this project is =julia=.  Therefore, you have to first [[https://julialang.org/][download and install julia]].  You also have to install some dependencies by running ~genesis_cg_tools/opt/dependency.jl~.
+
+** Basic Usage
+
+*** Information Flow
+
+TODO: add a figure here.
+
+*** Help Information
+
+Please never forget to get help by running ~genesis_cg_tools/src/aa_2_cg.jl -h~, which prints out the basic usage information and a full list of all arguments.
+
