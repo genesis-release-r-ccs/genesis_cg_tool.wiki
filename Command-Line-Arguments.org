@@ -1,1 +1,9 @@
 TODO: add descriptions of the command-line arguments.
+
+** General arguments
+
+   | Argument                        | Explanation                                                        |
+   |---------------------------------+--------------------------------------------------------------------|
+   | ~--force-field-protein FF_NAME~ | Force field for protein.  ~FF_NAME~ can be "AICG2+" or "Clementi". |
+   | ~--force-field-DNA FF_NAME~     | Force field for DNA.  ~FF_NAME~ can be "3SPN.2C".                  |
+   | ~--force-field-RNA FF_NAME~     | Force field for RNA.  ~FF_NAME~ can be "HT".                       |
