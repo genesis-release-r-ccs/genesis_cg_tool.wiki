@@ -1,9 +1,73 @@
-TODO: add descriptions of the command-line arguments.
+TODO: add references.
+
+The main function of =aa_2_cg.jl= is to extract structural information from PDB
+file and it accecpt only one positional argument, the PDB file name.
+
+Many optional arguments can be used to control the output.  In the following we
+divid them into groups of "general arguments", "model-specific arguments" and
+"other arguments", and describe the available values respectively.
 
 ** General arguments
 
-   | Argument                        | Explanation                                                        |
-   |---------------------------------+--------------------------------------------------------------------|
-   | ~--force-field-protein FF_NAME~ | Force field for protein.  ~FF_NAME~ can be "AICG2+" or "Clementi". |
-   | ~--force-field-DNA FF_NAME~     | Force field for DNA.  ~FF_NAME~ can be "3SPN.2C".                  |
-   | ~--force-field-RNA FF_NAME~     | Force field for RNA.  ~FF_NAME~ can be "HT".                       |
+   | Argument                    | Explanation                                                         |
+   |-----------------------------+---------------------------------------------------------------------|
+   | ~-h, --help~                | show this help message and exit                                     |
+   | ~-v, --verbose~             | Output more information to the standerd output.                     |
+   | ~--log~                     | Output information to a log file.                                   |
+   | ~--mmCIF~                   | Use mmCIF format PDB file as input.                                 |
+   | ~--psf~                     | Generate a PSF file.                                                |
+   | ~--cgpdb~                   | Generate a CG PDB file.                                             |
+   | ~--cgconnect~               | Add ~CONECT~ information to the CG PDB (only works with ~--cgpdb~). |
+   | ~--output-name OUTPUT-NAME~ | Specify the system name for output.                                 |
+
+
+** Model-specific arguments
+
+   | Argument                                | Explanation                                                                                                       |
+   |-----------------------------------------+-------------------------------------------------------------------------------------------------------------------|
+   | ~--force-field-protein FF_NAME~         | Force field for protein.  ~FF_NAME~ can be "AICG2+" or "Clementi".                                                |
+   | ~--force-field-DNA FF_NAME~             | Force field for DNA.  ~FF_NAME~ can be "3SPN.2C".                                                                 |
+   | ~--force-field-RNA FF_NAME~             | Force field for RNA.  ~FF_NAME~ can be "HT".                                                                      |
+   | ~-f, --config CONFIG~                   | Force field configuration details. (default: "")                                                                  |
+   | ~--use-safe-dihedral USE-SAFE-DIHEDRAL~ | Safe dih potential: 0) do nothing; 1) cos^2(kθ) type (default); 2) remove dih w/ large angles; 3) sin^3(kθ) type. |
+
+
+*** Protein
+
+   | Argument                  | Explanation                                                                       |
+   |---------------------------+-----------------------------------------------------------------------------------|
+   | ~-c, --respac RESPAC~     | RESPAC protein charge distribution data.                                          |
+   | ~--aicg-scale AICG-SCALE~ | Scale AICG2+ local interactions: 0) average; 1) general (default).                |
+   | ~--CCGO-contact-scale~    | CCGO-CONTACT-SCALE Scaling native contact interaction coefficient. (default: 1.0) |
+
+
+*** DNA
+
+   | Argument                   | Explanation                                                                  |
+   |----------------------------+------------------------------------------------------------------------------|
+   | ~--3spn-param _3SPN-PARAM~ | Generate 3SPN.2C parameters from x3DNA generated PDB structure. (default: 0) |
+   | ~--3spn-use-5-phos~        | Use 5'phosphate.                                                             |
+
+
+*** Protein-DNA interactions
+
+   | Argument                        | Explanation                                                                    |
+   |---------------------------------+--------------------------------------------------------------------------------|
+   | ~--protein-DNA-Go~              | Generate parameters for protein-DNA Go-like contact interactions.              |
+   | ~--cgRNA-phosphate-Go~          | Include phosphate in Go-type contact interactions.                             |
+   | ~-p, --pfm PFM~                 | Position frequency matrix file for protein-DNA sequence-specific interactions. |
+   | ~--pwmcos~                      | Generate parameters for protein-DNA sequence-specific interactions.            |
+   | ~--pwmcos-scale PWMCOS-SCALE~   | Energy scaling factor for PWMcos. (default: 1.0)                               |
+   | ~--pwmcos-shift PWMCOS-SHIFT~   | Energy shifting factor for PWMcos. (default: 0.0)                              |
+   | ~--pwmcos-ns~                   | Generate parameters for protein-DNA sequence-NON-specific interactions.        |
+   | ~--pwmcos-ns-ene PWMCOS-NS-ENE~ | Interaction strength for PWMcos-ns (hydrogen-bond). ( default: -1.0)           |
+   | ~--patch PATCH~                 | Append (apply patch) to .itp file.                                             |
+
+
+** Other arguments
+
+   | Argument            | Explanation                                       |
+   |---------------------+---------------------------------------------------|
+   | ~--debug~           | DEBUG.                                            |
+   | ~--show-sequence~   | Show sequence of molecules in PDB.                |
+   | ~--test-local-only~ | TEST: only generate local interaction parameters. |
