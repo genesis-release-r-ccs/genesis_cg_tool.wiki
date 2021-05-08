@@ -168,6 +168,21 @@ differences between the GENESIS version and the original one.
 
      | Function type | Interaction type                                                         |
      |---------------+--------------------------------------------------------------------------|
-     |             1 | \(\sum_{i} k_{i}(r_{i}-r_{i,0})^{2} \)                                   |
+     |             1 | \sum_{i} k_{i}(r_{i}-r_{i,0})^{2}                                        |
      |            21 | \sum_{i} k_{i}(r_{i}-r_{i,0})^{2} + 100 \AA^{2} k_{i}(r_{i}-r_{i,0})^{4} |
     
+**** Angles
+     
+     The ~[ angles ]~ block contains this information for each angle (or 1-3) potential:
+     - particle index i;
+     - particle index j;
+     - particle index k;
+     - function type;
+     - equilibrium value;
+     - force coefficient;
+     - Gaussian width (only for function type 21).
+
+     | Function type | Interaction type                                | Parameters and units                                     |
+     |---------------+-------------------------------------------------+----------------------------------------------------------|
+     |             1 | \sum_{i} k_{i} (\theta_{i} - \theta_{i, 0})^{2} | \theta_{i, 0} (^{\circle}); k_{i} (kJ mol^{-1} rad^{-2}) |
+     |               |                                                 |                                                          |
