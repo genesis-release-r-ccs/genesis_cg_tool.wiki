@@ -225,7 +225,118 @@ differences between the GENESIS version and the original one.
      |   41 |            21 |
      |   52 |            22 |
 
+     ~printf~ format:
+     - type 1 and 32: "%10d%10d%10d%10d%5d%15.4E%15.4E%15d\n";
+     - type 21 and 41: "%10d%10d%10d%10d%5d%15.4E%15.4E%15.4E\n";
+     - type 22 and 52: "%10d%10d%10d%10d%5d\n".
+       
      
+**** Pairs
+
+     The ~[ pairs ]~ block contains the following information for each nonbonded
+     pairwise interaction (mainly used for Go-like native contacts):
+     - particle index i;
+     - particle index j;
+     - function type;
+     - equilibrium value of distance;
+     - force coefficient.
+
+     | Type | Interaction type                                                                   | Parameters and units                           |
+     |------+------------------------------------------------------------------------------------+------------------------------------------------|
+     |    2 | \sum_{i} \epsilon_{i} ( 5(\sigma_{i} / r_{i})^{12} - 6(\sigma_{i} / r_{i})^{10}  ) | \sigma_{i, 0} (nm); \epsilon_{i} (kJ mol^{-1}) |
+
+     ~printf~ format: "%10d%10d%10d%15.4E%15.4E\n".
+     
+**** PWMcos type of protein-DNA sequence-specific interactions
+
+     The ~[ pwmcos ]~ block contains the following information for each
+     PWMcos-type interaction [fn:2]:
+     - protein residue index;
+     - function type (always 1);
+     - equilibrium distance;
+     - \theta_{1} (angle Sugar-Base-C_{\alpha}) (unit: deg);
+     - \theta_{2} (angle between Base-C_{\alpha} and Base_{-1}-Base_{+1} )
+       (unit: deg);
+     - \theta_{3} (angle between Base-C_{\alpha} and C_{\alpha, +1}-C_{\alpha,
+       -1}) (unit: deg);
+     - \varepsilon_{A} (unit: k_{B}T);
+     - \varepsilon_{C} (unit: k_{B}T);
+     - \varepsilon_{G} (unit: k_{B}T);
+     - \varepsilon_{T} (unit: k_{B}T);
+     - \gamma (unit: 1);
+     - \epsilon' (unit: kcal mol^{-1}).
+
+     ~printf~ format: "%6d %3d %8.5f %8.3f %8.3f %8.3f%12.6f%12.6f%12.6f%12.6f%8.3f%8.3f \n".
+       
+**** Protein-DNA sequence-nonspecific hydrogen-bond
+
+     The ~[ pwmcosns ]~ block contains the following information for each
+     protein-DNA hydrogen-bond interaction [fn:3]:
+     - protein residue index;
+     - function type (always 2);
+     - equilibrium distance;
+     - \theta_{1} (angle Sugar-Base-C_{\alpha}) (unit: deg);
+     - \theta_{3} (angle between Base-C_{\alpha} and C_{\alpha, +1}-C_{\alpha,
+       -1}) (unit: deg);
+     - \epsilon (unit: kcal mol^{-1}).
+
+     ~printf~ format: "%6d %3d %8.5f %8.3f %8.3f %8.3f \n".
+
+**** IDR region information for HPS and KH models
+
+     The ~[ cg_IDR_HPS_region ]~ or ~[ cg_IDR_KH_region ]~ block contains the
+     following information for the intrinsically disordered region [fn:4]:
+     - IDR starting index i;
+     - IDR ending index j.
+      
+
+
+** Coordinate file
+
+   The coordinates of molecules are written in the =.gro= files.  An example
+   file looks like this:
+
+   #+begin_src
+   MOL_NAME, t =            0.000
+       1000
+       1  ALA   CA    1   8.2333   0.6870  18.6981   0.0000   0.0000   0.0000
+       2  THR   CA    2   7.9130   0.8916  18.6893   0.0000   0.0000   0.0000
+       3  LEU   CA    3   8.0104   1.0025  18.3395   0.0000   0.0000   0.0000
+   ...
+         100.0000         100.0000         100.0000
+   #+end_src
+
+   The first line is the system information.  The second line writes the number
+   of CG particles.  The last line contains the box sizes.  From the third line
+   to the second last line are the coordinate information for all the particles.
+
+   Each coordinate line has the following information:
+   - residue number (not used);
+   - residue name (not used);
+   - particle name (not used);
+   - particle number (not used);
+   - x (unit: nm);
+   - y (unit: nm);
+   - z (unit: nm);
+   - vx (not used);
+   - vy (not used);
+   - vz (not used).
+     
+   ~printf~ format: "%5d%5s%5s%5d %8.4f %8.4f %8.4f %8.4f %8.4f %8.4f \n".
+   
+   Note that in GENESIS we can use a "fixed + free-style" =.gro= file, which
+   means that except for the first 20-chars, you can use a relatively free
+   format for the coordinates.  For instance, a format string of
+   "%5d%5s%5s%5d %18.6f %18.6f %18.6f %18.6f %18.6f %18.6f \n" is acceptable.
+    
 ** References
 
+* Footnotes
+
 [fn:1] Tan, C., Jung, J., Kobayashi, C., & Sugita, Y. (2020). The Journal of Chemical Physics, 153(4), 044110.
+
+[fn:2] Tan, C., & Takada, S. (2018). Journal of chemical theory and computation, 14(7), 3877-3889.
+
+[fn:3] Niina, T., Brandani, G. B., Tan, C., & Takada, S. (2017). PLoS computational biology, 13(12), e1005880.
+
+[fn:4] Dignon, G. L., Zheng, W., Kim, Y. C., Best, R. B., & Mittal, J. (2018). PLoS computational biology, 14(1), e1005941.
