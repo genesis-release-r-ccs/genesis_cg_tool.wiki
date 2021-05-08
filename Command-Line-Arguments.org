@@ -1,4 +1,3 @@
-TODO: add references.
 
 The main function of =aa_2_cg.jl= is to extract structural information from PDB
 file and it accecpt only one positional argument, the PDB file name.
@@ -34,11 +33,11 @@ divid them into groups of "general arguments", "model-specific arguments" and
 
 *** Protein
 
-   | Argument                   | Explanation                                                                       |
-   |----------------------------+-----------------------------------------------------------------------------------|
-   | ~-c, --respac RESPAC_FILE~ | RESPAC protein charge distribution data.                                          |
-   | ~--aicg-scale I~           | Scale AICG2+ local interactions: ~I~ can be 0) average; 1) general (default).     |
-   | ~--CCGO-contact-scale F~   | Scaling native contact interaction coefficient. (default: 1.0) |
+   | Argument                   | Explanation                                                                   |
+   |----------------------------+-------------------------------------------------------------------------------|
+   | ~-c, --respac RESPAC_FILE~ | RESPAC protein charge distribution data.                                      |
+   | ~--aicg-scale I~           | Scale AICG2+ local interactions: ~I~ can be 0) average; 1) general (default). |
+   | ~--CCGO-contact-scale F~   | Scaling native contact interaction coefficient. (default: 1.0)                |
 
 
 *** DNA
