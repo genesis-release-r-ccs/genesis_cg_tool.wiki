@@ -217,7 +217,7 @@ differences between the GENESIS version and the original one.
      |   22 | \sum_{i} -k_{B}T \ln P(\phi)                                                |                                                                 |
 
      We also define three "safe" dihedral angle types to avoid singularity
-     problems in energy and force calculations[fn:1]:
+     problems in energy and force calculations[1]:
 
      | Type | Original type |
      |------+---------------|
@@ -250,7 +250,7 @@ differences between the GENESIS version and the original one.
 **** PWMcos type of protein-DNA sequence-specific interactions
 
      The ~[ pwmcos ]~ block contains the following information for each
-     PWMcos-type interaction [fn:2]:
+     PWMcos-type interaction [2]:
      - protein residue index;
      - function type (always 1);
      - equilibrium distance;
@@ -271,7 +271,7 @@ differences between the GENESIS version and the original one.
 **** Protein-DNA sequence-nonspecific hydrogen-bond
 
      The ~[ pwmcosns ]~ block contains the following information for each
-     protein-DNA hydrogen-bond interaction [fn:3]:
+     protein-DNA hydrogen-bond interaction [3]:
      - protein residue index;
      - function type (always 2);
      - equilibrium distance;
@@ -285,7 +285,7 @@ differences between the GENESIS version and the original one.
 **** IDR region information for HPS and KH models
 
      The ~[ cg_IDR_HPS_region ]~ or ~[ cg_IDR_KH_region ]~ block contains the
-     following information for the intrinsically disordered region [fn:4]:
+     following information for the intrinsically disordered region [4]:
      - IDR starting index i;
      - IDR ending index j.
       
@@ -331,10 +331,10 @@ differences between the GENESIS version and the original one.
     
 ** References
 
-[fn:1] Tan, C., Jung, J., Kobayashi, C., & Sugita, Y. (2020). The Journal of Chemical Physics, 153(4), 044110.
+[1] Tan, C., Jung, J., Kobayashi, C., & Sugita, Y. (2020). The Journal of Chemical Physics, 153(4), 044110.
 
-[fn:2] Tan, C., & Takada, S. (2018). Journal of chemical theory and computation, 14(7), 3877-3889.
+[2] Tan, C., & Takada, S. (2018). Journal of chemical theory and computation, 14(7), 3877-3889.
 
-[fn:3] Niina, T., Brandani, G. B., Tan, C., & Takada, S. (2017). PLoS computational biology, 13(12), e1005880.
+[3] Niina, T., Brandani, G. B., Tan, C., & Takada, S. (2017). PLoS computational biology, 13(12), e1005880.
 
-[fn:4] Dignon, G. L., Zheng, W., Kim, Y. C., Best, R. B., & Mittal, J. (2018). PLoS computational biology, 14(1), e1005941.
+[4] Dignon, G. L., Zheng, W., Kim, Y. C., Best, R. B., & Mittal, J. (2018). PLoS computational biology, 14(1), e1005941.
