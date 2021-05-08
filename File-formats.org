@@ -35,7 +35,7 @@ differences between the GENESIS version and the original one.
     As can be seen, there are different types of lines in this file:
     - Comments: starting with "~;~";
     - "~#include~" lines: to include general parameters as well as the
-      molecule-specific =.itp= files;
+      molecule-specific =.itp= files (see [[*Molecule =.itp= file]]);
     - Directives: encompassed by "~[~" and "~]~", indicating a specific block;
     - Normal lines: detailed information.
 
@@ -50,7 +50,7 @@ differences between the GENESIS version and the original one.
 
     | Directives            | Typ       | Information                                                                     |
     |-----------------------+-----------+---------------------------------------------------------------------------------|
-    | ~[ system ]~          | mandatory | System name (String).                                                           |
+    | ~[ system ]~          | mandatory | System name.                                                                    |
     | ~[ molecules ]~       | mandatory | Molecule name-molecule number pairs.                                            |
     | ~[ xxx_chain_pairs ]~ | optional  | Nonlocal interactions ("xxx" can be "cg_ele", "cg_KH", "pwmcos", or "pwmcosns". |
 
@@ -61,15 +61,16 @@ differences between the GENESIS version and the original one.
     ~STATUS i - j~ (for intra molecular interactions), where "STATUS" can be
     "ON" or "OFF", and i, j, k, l are integer numbers (chain indices).
 
-    Imagine an "instance matrix" A[n, n] for a system consisting of n
-    chains.  GENESIS reads this matrix to set up the intra/inter-molecular
-    nonlocal interactions.  Specifically, for chain i and chain j, if A[i, j] ==
-    1, a type of nonlocal interaction is turned on for particles in these
-    two chains; whereas if A[i, j] == 0, the interactin is turned off.  For
-    each type of nonlocal interactions, there is a specific instance matrix.
-    The default element values of these matrices are all 0.
+    Imagine an "instance matrix" A[n, n] for a system consisting of n chains.
+    GENESIS reads this matrix to set up the intra/inter-molecular nonlocal
+    interactions.  Specifically, for chain i and chain j, if A[i, j] == 1, a
+    type of nonlocal interaction is turned on for particles in these two chains;
+    whereas if A[i, j] == 0, the interactin is turned off.  For each type of
+    nonlocal interactions (for example electrostatics or protein-DNA
+    sequence-specific recognition), there is a specific instance matrix.  The
+    default element values of these matrices are all 0.
 
-    Now let's see what the following lines do:
+    Now let's see what these lines in the topology file do:
     - ~ON i - j : k - l~: set A[c, d] = 1 for all i <= c <= j and k <= d <= l;
     - ~OFF i - j : k - l~: set A[c, d] = 0 for all i <= c <= j and k <= d <= l;
     - ~ON i - j~: set A[c, c] = 1 for all i <= c <= j;
@@ -121,3 +122,36 @@ differences between the GENESIS version and the original one.
               1        55         2     8.2667E-01     4.1840E+00
      ...
    #+end_src
+
+   
+*** Directives
+
+    | Directives              | Typ       | Information                                                                      |
+    |-------------------------+-----------+----------------------------------------------------------------------------------|
+    | ~[ moleculetype ]~      | mandatory | Molecule name and ~nrexcl~ (number of particles considered as local).            |
+    | ~[ atoms ]~             | mandatory | Atom (CG particle) information.                                                  |
+    | ~[ bonds ]~             | optional  | Bond terms and parameters.                                                       |
+    | ~[ angles ]~            | optional  | Angle or 1-3 terms and parameters.                                               |
+    | ~[ dihedrals ]~         | optional  | Dihedral angle terms and parameters.                                             |
+    | ~[ pairs ]~             | optional  | Nonbonded terms and parameters.                                                  |
+    | ~[ cg_IDR_HPS_region ]~ | optional  | IDR region information (the HPS model).                                          |
+    | ~[ cg_IDR_KH_region ]~  | optional  | IDR region information (the KH model).                                           |
+    | ~[ pwmcos ]~            | optional  | Information for the PWMcos-model of protein-DNA sequence-specific interactions.  |
+    | ~[ pwmcosns ]~          | optional  | Information for the protein-DNA sequence-nonspecific hydrogen-bond interactions. |
+
+    
+*** Detailed formats of each block
+    
+**** Atoms
+     
+     The ~[ atoms ]~ block contains this information for each CG particle:
+     - particle number;
+     - particle type;
+     - residue number;
+     - residue name;
+     - particle name;
+     - particle group (always 1);
+     - particle charge (unit: e-);
+     - particle mass (unit: amu).
+
+     ~printf~ format: ~"%10d%5s%10d%5s%5s%5d %8.3f %8.3f\n"~.
