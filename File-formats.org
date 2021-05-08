@@ -166,10 +166,8 @@ differences between the GENESIS version and the original one.
      - equilibrium value (unit: nm);
      - force coefficient (unit: kJ mol^{-1} nm^{-2}).
 
-     | Function type | Interaction type |
-     |---------------+------------------|
-     |             1 | ![f1]            |
-     |             2 | ![f2]            |
+     | Function type | Interaction type                                   |
+     |---------------+----------------------------------------------------|
+     |             1 | \sum_i k_i(r_i-r_{i,0})^2                          |
+     |             2 | \sum_i k_i(r_i-r_{i,0})^2 + 100 k_i(r_i-r_{i,0})^4 |
     
-     [f1]: http://chart.apis.google.com/chart?cht=tx&chl=m=\frac{m_0}{\sqrt{1-{\frac{v^2}{c^2}}}}
-     [f2]: http://chart.apis.google.com/chart?cht=tx&chl=E_k=mc^2-m_0c^2
