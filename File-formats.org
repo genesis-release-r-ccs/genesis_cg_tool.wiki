@@ -35,7 +35,7 @@ differences between the GENESIS version and the original one.
     As can be seen, there are different types of lines in this file:
     - Comments: starting with "~;~";
     - "~#include~" lines: to include general parameters as well as the
-      molecule-specific =.itp= files (see [[*Molecule =.itp= file]]);
+      molecule-specific =.itp= files;
     - Directives: encompassed by "~[~" and "~]~", indicating a specific block;
     - Normal lines: detailed information.
 
@@ -154,4 +154,22 @@ differences between the GENESIS version and the original one.
      - particle charge (unit: e-);
      - particle mass (unit: amu).
 
-     ~printf~ format: ~"%10d%5s%10d%5s%5s%5d %8.3f %8.3f\n"~.
+     ~printf~ format: ~"%10d%5s%10d%5s%5s%5d %8.3f %8.3f\n"~ .
+
+     
+**** Bonds
+
+     The ~[ bonds ]~ block contains this information for each bond potential:
+     - particle index i;
+     - particle index j;
+     - function type;
+     - equilibrium value (unit: nm);
+     - force coefficient (unit: kJ mol^{-1} nm^{-2}).
+
+     | Function type | Interaction type |
+     |---------------+------------------|
+     |             1 | ![f1]            |
+     |             2 | ![f2]            |
+    
+     [f1]: http://chart.apis.google.com/chart?cht=tx&chl=m=\frac{m_0}{\sqrt{1-{\frac{v^2}{c^2}}}}
+     [f2]: http://chart.apis.google.com/chart?cht=tx&chl=E_k=mc^2-m_0c^2
