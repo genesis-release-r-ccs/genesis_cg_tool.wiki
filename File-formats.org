@@ -168,6 +168,6 @@ differences between the GENESIS version and the original one.
 
      | Function type | Interaction type                                                         |
      |---------------+--------------------------------------------------------------------------|
-     |             1 | \sum_{i} k_{i}(r_{i}-r_{i,0})^{2}                                        |
-     |            21 | \sum_{i} k_{i}(r_{i}-r_{i,0})^{2} + 100 {\AA}^2 k_{i}(r_{i}-r_{i,0})^{4} |
+     |             1 | \(\sum_{i} k_{i}(r_{i}-r_{i,0})^{2} \)                                   |
+     |            21 | \sum_{i} k_{i}(r_{i}-r_{i,0})^{2} + 100 \AA^{2} k_{i}(r_{i}-r_{i,0})^{4} |
     
