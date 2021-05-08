@@ -331,8 +331,6 @@ differences between the GENESIS version and the original one.
     
 ** References
 
-* Footnotes
-
 [fn:1] Tan, C., Jung, J., Kobayashi, C., & Sugita, Y. (2020). The Journal of Chemical Physics, 153(4), 044110.
 
 [fn:2] Tan, C., & Takada, S. (2018). Journal of chemical theory and computation, 14(7), 3877-3889.
