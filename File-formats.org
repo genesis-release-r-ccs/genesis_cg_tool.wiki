@@ -1,6 +1,6 @@
 Basically, we adapted the [[https://manual.gromacs.org/documentation/current/reference-manual/topologies/topology-file-formats.html][GROMACS-like format]] of topology and coordinate files
-for CG simulations in GENESIS.  Here we briefly describe the formats so that the
-you can make changes to the files if necessary.  Please be careful on the
+for CG simulations in GENESIS.  Here we briefly describe the formats so that you
+can make changes to the files if necessary.  Please be careful on the
 differences between the GENESIS version and the original one.
 
 ** Topology file
@@ -33,10 +33,11 @@ differences between the GENESIS version and the original one.
 *** Syntax
 
     As can be seen, there are different types of lines in this file:
-    - Comments: starting with "~;~";
+    - Comments: starting with "~;~".
     - "~#include~" lines: to include general parameters as well as the
-      molecule-specific =.itp= files;
-    - Directives: encompassed by "~[~" and "~]~", indicating a specific block;
+      molecule-specific =.itp= files.  Note that the path should be either
+      absolute or relative to the ".top" file's directory.
+    - Directives: encompassed by "~[~" and "~]~", indicating a specific block.
     - Normal lines: detailed information.
 
     *Warning:* the first four included =.itp= files contain the general and default
@@ -53,6 +54,8 @@ differences between the GENESIS version and the original one.
     | ~[ system ]~          | mandatory | System name.                                                                    |
     | ~[ molecules ]~       | mandatory | Molecule name-molecule number pairs.                                            |
     | ~[ xxx_chain_pairs ]~ | optional  | Nonlocal interactions ("xxx" can be "cg_ele", "cg_KH", "pwmcos", or "pwmcosns". |
+
+    Note: the directive format is free and space is not mandatory inside the squared parantheses.
 
 *** Nonlocal interactions
 
@@ -293,7 +296,7 @@ differences between the GENESIS version and the original one.
 
 ** Coordinate file
 
-   The coordinates of molecules are written in the =.gro= files.  An example
+   The CG coordinates of molecules are written in the =.gro= files.  An example
    file looks like this:
 
    #+begin_src
@@ -324,10 +327,10 @@ differences between the GENESIS version and the original one.
      
    ~printf~ format: "%5d%5s%5s%5d %8.4f %8.4f %8.4f %8.4f %8.4f %8.4f \n".
    
-   Note that in GENESIS we can use a "fixed + free-style" =.gro= file, which
-   means that except for the first 20-chars, you can use a relatively free
-   format for the coordinates.  For instance, a format string of
-   "%5d%5s%5s%5d %18.6f %18.6f %18.6f %18.6f %18.6f %18.6f \n" is acceptable.
+   Note that in GENESIS we use a "fixed + free-style" =.gro= file, which means
+   that except for the first 20-chars, you can use a relatively free format for
+   the coordinates.  For instance, a format string of "%5d%5s%5s%5d %18.6f
+   %18.6f %18.6f %18.6f %18.6f %18.6f \n" is also acceptable.
     
 ** References
 
