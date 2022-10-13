@@ -37,13 +37,13 @@ divid them into groups of "general arguments", "model-specific arguments" and
 # Model-specific arguments
 
 
-| Argument                   | Explanation                                                                                                                                                                                 |
-|----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--force-field-protein FF` | Force field for protein.  `FF` can be "`AICG2+`" [^1] or "`Clementi`" [^2].                                                                                                                   |
-| `--force-field-DNA FF`     | Force field for DNA.  `FF` can be "`3SPN.2C`" [^3].                                                                                                                                          |
-| `--force-field-RNA FF`     | Force field for RNA.  `FF` can be "`HT`" [^4].                                                                                                                                               |
-| `-f`, `--config CONFIG`    | Force field configuration details. (default: "")                                                                                                                                            |
-| `--use-safe-dihedral I`    | "Safe dihedral potential" [^5], `I` can be 0) do nothing; 1) $\cos^2(k\theta)$ type (default); 2) remove dihedral potentials with large angles ($\theta>5\pi/6$); 3) $\sin^3(k\theta)$ type. |
+| Argument                   | Explanation                                                                                                                                                                                    |
+|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--force-field-protein FF` | Force field for protein.  `FF` can be "`AICG2+`" [^1] or "`Clementi`" [^2].                                                                                                                    |
+| `--force-field-DNA FF`     | Force field for DNA.  `FF` can be "`3SPN.2C`" [^3].                                                                                                                                            |
+| `--force-field-RNA FF`     | Force field for RNA.  `FF` can be "`HT`" [^4].                                                                                                                                                 |
+| `-f`, `--config CONFIG`    | Force field configuration details. (default: "")                                                                                                                                               |
+| `--use-safe-dihedral I`    | "Safe dihedral potential" [^5], `I` can be 0) do nothing; 1) $\cos^2(k\theta)$ type (default); 2) remove dihedral potentials with large angles ( $\theta>5\pi/6$ ); 3) $\sin^3(k\theta)$ type. |
 
 
 
@@ -78,11 +78,11 @@ divid them into groups of "general arguments", "model-specific arguments" and
 | `--protein-DNA-Go`     | Generate parameters for protein-DNA Go-like contact interactions.              |
 | `--cgRNA-phosphate-Go` | Include phosphate in Go-type contact interactions.                             |
 | `-p, --pfm PFM_FILE`   | Position frequency matrix file for protein-DNA sequence-specific interactions. |
-| `--pwmcos`             | Generate parameters for protein-DNA sequence-specific interactions [^8].       |
-| `--pwmcos-scale F`     | Energy scaling factor for PWMcos [^8]. (default: 1.0)                          |
-| `--pwmcos-shift F`     | Energy shifting factor for PWMcos [^8]. (default: 0.0)                         |
-| `--pwmcos-ns`          | Generate parameters for protein-DNA sequence-NON-specific interactions [^9].   |
-| `--pwmcos-ns-ene F`    | Interaction strength for PWMcos-ns (hydrogen-bond) [^9]. ( default: -1.0)      |
+| `--pwmcos`             | Generate parameters for protein-DNA sequence-specific interactions [^7].       |
+| `--pwmcos-scale F`     | Energy scaling factor for PWMcos [^7]. (default: 1.0)                          |
+| `--pwmcos-shift F`     | Energy shifting factor for PWMcos [^7]. (default: 0.0)                         |
+| `--pwmcos-ns`          | Generate parameters for protein-DNA sequence-NON-specific interactions [^8].   |
+| `--pwmcos-ns-ene F`    | Interaction strength for PWMcos-ns (hydrogen-bond) [^8]. ( default: -1.0)      |
 | `--patch ITP_FILE`     | Append (apply patch) to .itp file.                                             |
 
 
