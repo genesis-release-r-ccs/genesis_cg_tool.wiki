@@ -7,9 +7,9 @@ The main entrance of the project is =genesis_cg_tools/src/aa_2_cg.jl=.  Here we 
 ** Installation
 
    The project is hosted on Github:
-   [[https://github.com/noinil/genesis_cg_tools.git][https://github.com/noinil/genesis_cg_tools.git]] and is also included as a part
-   of GENESIS 1.7 (to be released).  Please use your favorite method to download
-   the code.
+   https://github.com/genesis-release-r-ccs/genesis_cg_tool and included as a
+   part of GENESIS (>1.7).  You can download the code of GENESIS-cg-tool from
+   here or from the [[https://www.r-ccs.riken.jp/labs/cbrt/genesis-version-2-0/][download page of GENESIS]].
 
 *** Dependencies
 

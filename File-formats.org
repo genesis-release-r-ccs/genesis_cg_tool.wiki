@@ -66,7 +66,7 @@ differences between the GENESIS version and the original one.
 
     Imagine an "instance matrix" A[n, n] for a system consisting of n chains.
     GENESIS reads this matrix to set up the intra/inter-molecular nonlocal
-    interactions.  Specifically, for chain i and chain j, if A[i, j] == 1, a
+    interactions.  Specifically, for chain $i$ and chain $j$, if A[i, j] == 1, a
     type of nonlocal interaction is turned on for particles in these two chains;
     whereas if A[i, j] == 0, the interactin is turned off.  For each type of
     nonlocal interactions (for example electrostatics or protein-DNA
@@ -171,7 +171,7 @@ differences between the GENESIS version and the original one.
 
      | Type | Interaction type                                                         |
      |------+--------------------------------------------------------------------------|
-     |    1 | \sum_{i} k_{i}(r_{i}-r_{i,0})^{2}                                        |
+     |    1 | $\sum_{i} k_{i}(r_{i}-r_{i,0})^{2}$                                      |
      |   21 | \sum_{i} k_{i}(r_{i}-r_{i,0})^{2} + 100 \AA^{2} k_{i}(r_{i}-r_{i,0})^{4} |
     
      ~printf~ format: "%10d%10d%5d%18.4E%18.4E\n".
