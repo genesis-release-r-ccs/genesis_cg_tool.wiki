@@ -67,7 +67,7 @@ As can be seen, there are different types of lines in this file:
 - Directives: encompassed by "`[`" and "`]`", indicating a specific block.
 - Normal lines: detailed information.
 
-**Warning:** the first four included `.itp` files contain the general and
+**Warning:** the first four lines include `.itp` files contain the general and
 default parameters from the existing CG models.  Please DO NOT modify these
 files unless you are sure about what you are doing.
 
@@ -78,11 +78,11 @@ files unless you are sure about what you are doing.
 
 In the following table we list the available directives:
 
-| Directives            | Typ       | Information                                                                     |
-|-----------------------|-----------|---------------------------------------------------------------------------------|
-| ~[ system ]~          | mandatory | System name.                                                                    |
-| ~[ molecules ]~       | mandatory | Molecule name-molecule number pairs.                                            |
-| ~[ xxx_chain_pairs ]~ | optional  | Nonlocal interactions ("xxx" can be "cg_ele", "cg_KH", "pwmcos", or "pwmcosns". |
+| Directives            | Typ       | Information                                                                               |
+|-----------------------|-----------|-------------------------------------------------------------------------------------------|
+| `[ system ]`          | mandatory | System name.                                                                              |
+| `[ molecules ]`       | mandatory | Molecule name-molecule number pairs.                                                      |
+| `[ xxx_chain_pairs ]` | optional  | Nonlocal interactions ("`xxx`" can be "`cg_ele`", "`cg_KH`", "`pwmcos`", or "`pwmcosns`". |
 
 Note: the directive format is free and space is not mandatory inside the squared parantheses.
 
@@ -91,10 +91,10 @@ Note: the directive format is free and space is not mandatory inside the squared
 
 ## Nonlocal interactions
 
-The content lines for the `[ xxx_chain_pairs ]` share the same format:
-`SWITCH i - j : k - l` (for inter and intra molecular interactions) or
-`SWITCH i - j` (for intra molecular interactions), where "SWITCH" can be
-"ON" or "OFF", and i, j, k, l are integer numbers (chain indices).
+The content lines for the `[ xxx_chain_pairs ]` share the same format: `SWITCH
+i - j : k - l` (for inter and intra molecular interactions) or `SWITCH i - j`
+(for intra molecular interactions), where "`SWITCH`" can be "`ON`" or "`OFF`",
+and `i`, `j`, `k`, `l` are integer numbers (chain indices).
 
 Imagine an $n\times n$ "instance matrix" $A$ for a system consisting of n chains.
 GENESIS reads this matrix to set up the intra/inter-molecular nonlocal
@@ -107,10 +107,10 @@ default element values of these matrices are all 0.
 
 Now let's see what these lines in the topology file do:
 
-- `ON i - j : k - l`: set $A(c, d) = 1$ for all $i \le c \le j$ and $k \le d \le l$;
-- `OFF i - j : k - l`: set $A(c, d) = 0$ for all $i \le c \le j$ and $k \le d \le l$;
-- `ON i - j`: set $A(c, c) = 1$ for all $i \le c \le j$;
-- `OFF i - j`: set $A(c, c) = 0$ for all $i \le c \le j$.
+- `ON i - j : k - l` sets $A(c, d) = 1$ for all $i \le c \le j$ and $k \le d \le l$;
+- `OFF i - j : k - l` sets $A(c, d) = 0$ for all $i \le c \le j$ and $k \le d \le l$;
+- `ON i - j` sets $A(c, c) = 1$ for all $i \le c \le j$;
+- `OFF i - j` sets $A(c, c) = 0$ for all $i \le c \le j$.
 
 
 <a id="orgc76edb2"></a>
@@ -197,8 +197,8 @@ The `[ atoms ]` block contains the following information for each CG particle:
 - residue name;
 - particle name;
 - particle group (always 1);
-- particle charge (unit: $e-$);
-- particle mass (unit: $amu$).
+- particle charge (unit: $e^-$);
+- particle mass (unit: $amu$ ).
 
 `printf` format: `"%10d%5s%10d%5s%5s%5d %8.3f %8.3f\n"`.
 
@@ -235,13 +235,13 @@ The `[ angles ]` block contains the following information for each angle (or "1-
 - function type;
 - equilibrium value;
 - force coefficient;
-- Gaussian width (only for function type `21`).
+- Gaussian width (only available for function type `21`).
 
-| Type | Interaction type                                                  | Parameters and units                                                    | `printf` format                         |
-|------|-------------------------------------------------------------------|-------------------------------------------------------------------------|-----------------------------------------|
-| `1`  | $\sum_{i} k_{i} (\theta_{i} - \theta_{i, 0})^{2}$                 | $\theta_{i, 0}$ ($^\circ$); $k_{i}$ ($kJ \cdot mol^{-1} rad^{-2}$)      | `"%10d%10d%10d%5d%15.4E%15.4E\n"`       |
-| `21` | $\sum_{i} \epsilon_{i} \exp(-(r_{i} - r_{i,0})^{2}/(2w_{i}^{2}))$ | $r_{i, 0}$ ($nm$); $\epsilon_{i}$ ($kJ \cdot mol^{-1}$); $w_{i}$ ($nm$) | `"%10d%10d%10d%5d%15.4E%15.4E%15.4E\n"` |
-| `22` | $\sum_{i} -k_{B}T \ln (P(\theta) / \sin(\theta))$                 |                                                                         | `"%10d%10d%10d%5d\n"`                   |
+| Type | Interaction type                                                        | Parameters and units                                                          | `printf` format                         |
+|------|-------------------------------------------------------------------------|-------------------------------------------------------------------------------|-----------------------------------------|
+| `1`  | $\sum_{i} k_{i} (\theta_{i} - \theta_{i, 0})^{2}$                       | $\theta_{i, 0}$ ( $^\circ$ ); $k_{i}$ ( $kJ \cdot mol^{-1} rad^{-2}$ )        | `"%10d%10d%10d%5d%15.4E%15.4E\n"`       |
+| `21` | $\sum_{i} \epsilon_{i} \exp(\frac{-(r_{i} - r_{i,0})^{2}}{2w_{i}^{2}})$ | $r_{i, 0}$ ( $nm$ ); $\epsilon_{i}$ ( $kJ \cdot mol^{-1}$ ); $w_{i}$ ( $nm$ ) | `"%10d%10d%10d%5d%15.4E%15.4E%15.4E\n"` |
+| `22` | $\sum_{i} -k_{B}T \ln \frac{P(\theta)}{\sin \theta }$                   |                                                                               | `"%10d%10d%10d%5d\n"`                   |
 
 
 <a id="org7ceb396"></a>
@@ -260,11 +260,11 @@ dihedral angle potential:
 - force coefficient;
 - Gaussian width (for function type `21`, `41`) or periodicity (for function type `1,` `32`).
 
-| Type | "Safe-dihedral" type | Interaction type                                                              | Parameters and units                                                                 | `printf` format                             |
-|------|----------------------|-------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|---------------------------------------------|
-| `1`  | `32`                 | $\sum_{i} k_{i} (1 + \cos ( n (\phi_{i} - \phi_{i, 0}) ) )$                   | $\phi_{i, 0}$ ($^\circ$); $k_{i}$ ($kJ \cdot mol^{-1}$); $n$ (1)                     | `"%10d%10d%10d%10d%5d%15.4E%15.4E%15d\n"`   |
-| `21` | `41`                 | $\sum_{i} -\epsilon_{i} \exp(-(\phi_{i} - \phi_{i,0})^{2}/(2\sigma_{i}^{2}))$ | $\phi_{i, 0}$ ($^\circ$); $\epsilon_{i}$ ($kJ \cdot mol^{-1}$); $\sigma_{i}$ ($rad$) | `"%10d%10d%10d%10d%5d%15.4E%15.4E%15.4E\n"` |
-| `22` | `52`                 | $\sum_{i} -k_{B}T \ln P(\phi)$                                                |                                                                                      | `"%10d%10d%10d%10d%5d\n"`                   |
+| Type | "Safe" type | Interaction type                                                            | Parameters and units                                                                       | `printf` format                             |
+|------|-------------|-----------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|---------------------------------------------|
+| `1`  | `32`        | $\sum_{i} k_{i} (1 + \cos ( n (\phi_{i} - \phi_{i, 0}) ) )$                 | $\phi_{i, 0}$ ( $^\circ$ ); $k_{i}$ ( $kJ \cdot mol^{-1}$ ); $n$ (1)                       | `"%10d%10d%10d%10d%5d%15.4E%15.4E%15d\n"`   |
+| `21` | `41`        | $\sum_{i} -\epsilon_{i} \exp(\frac{-(\phi_i - \phi_{i,0})^2}{2\sigma_i^2})$ | $\phi_{i, 0}$ ( $^\circ$ ); $\epsilon_{i}$ ( $kJ \cdot mol^{-1}$ ); $\sigma_{i}$ ( $rad$ ) | `"%10d%10d%10d%10d%5d%15.4E%15.4E%15.4E\n"` |
+| `22` | `52`        | $\sum_{i} -k_{B}T \ln P(\phi)$                                              |                                                                                            | `"%10d%10d%10d%10d%5d\n"`                   |
 
 Column 2 is the "function type" of the "safe dihedral angle" types designed to
 avoid singularity problems in energy and force calculations [^4].
@@ -283,9 +283,9 @@ pairwise interaction (mainly used for Go-like native contacts):
 - equilibrium value of distance;
 - force coefficient.
 
-| Type | Interaction type                                                                     | Parameters and units                                         | `printf` format                |
-|------|--------------------------------------------------------------------------------------|--------------------------------------------------------------|--------------------------------|
-| `2`  | $\sum_{i} \epsilon_{i} ( 5(\sigma_{i} / r_{i})^{12} - 6(\sigma_{i} / r_{i})^{10}  )$ | $\sigma_{i, 0}$ ($nm$); $\epsilon_{i}$ ($kJ \cdot mol^{-1}$) | `"%10d%10d%10d%15.4E%15.4E\n"` |
+| Type | Interaction type                                                                                                | Parameters and units                                             | `printf` format                |
+|------|-----------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|--------------------------------|
+| `2`  | $\sum_{i} \epsilon_{i} ( 5\left(\frac{\sigma_i}{ r_i}\right)^{12} - 6\left(\frac{\sigma_i}{r_i}\right)^{10}  )$ | $\sigma_{i, 0}$ ( $nm$ ); $\epsilon_{i}$ ( $kJ \cdot mol^{-1}$ ) | `"%10d%10d%10d%15.4E%15.4E\n"` |
 
 
 <a id="org4bebb17"></a>
@@ -298,9 +298,9 @@ PWMcos-type interaction [^2]:
 - protein residue index;
 - function type (always 1);
 - equilibrium distance;
-- $\theta_1$ (angle Sugar-Base-$C_\alpha$) (unit: $^\circ$);
-- $\theta_2$ (angle between Base-$C_\alpha$ and Base$_{-1}$-Base$_{+1}$) (unit: $^\circ$)
-- $\theta_3$ (angle between Base-$C_\alpha$ and $C_{\alpha,+1}$-$C_{\alpha, -1}$) (unit: $^\circ$)
+- $\theta_1$ (angle Sugar-Base- $C_\alpha$ ) (unit: $^\circ$);
+- $\theta_2$ (angle between Base- $C_\alpha$ and Base $_{-1}$ - Base $_{+1}$ ) (unit: $^\circ$)
+- $\theta_3$ (angle between Base- $C_\alpha$ and $C_{\alpha,+1}$ - $C_{\alpha, -1}$ ) (unit: $^\circ$)
 - $\epsilon_A$ (unit: $k_B T$);
 - $\epsilon_C$ (unit: $k_B T$);
 - $\epsilon_G$ (unit: $k_B T$);
@@ -321,8 +321,8 @@ protein-DNA hydrogen-bond interaction [^3]:
 - protein residue index;
 - function type (always 2);
 - equilibrium distance;
-- $\theta_1$ (angle Sugar-Base-$C_\alpha$) (unit: $^\circ$);
-- $\theta_3$ (angle between Base-$C_\alpha$ and $C_{\alpha,+1}$-$C_{\alpha, -1}$) (unit: $^\circ$)
+- $\theta_1$ (angle Sugar-Base- $C_\alpha$) (unit: $^\circ$);
+- $\theta_3$ (angle between Base- $C_\alpha$ and $C_{\alpha,+1}$ - $C_{\alpha, -1}$) (unit: $^\circ$)
 - $\epsilon$ (unit: $kcal\cdot mol^{-1}$).
 
 `printf` format: `"%6d %3d %8.5f %8.3f %8.3f %8.3f \n"`.
@@ -378,19 +378,19 @@ Each coordinate line has the following information:
 
 Note that in GENESIS we use a "fixed + free-style" `.gro` file, which means
 that except for the first 20-chars, you can use a relatively free format for
-the coordinates.  For instance, a format string of $"%5d%5s%5s%5d %18.6f
-%18.6f %18.6f %18.6f %18.6f %18.6f \n"$ is also acceptable.
+the coordinates.  For instance, a format string of `"%5d%5s%5s%5d %18.6f
+%18.6f %18.6f %18.6f %18.6f %18.6f \n"` is also acceptable.
 
 
 <a id="org2529110"></a>
 
 # References
 
-[^1] Dignon, G. L., *et al.*,  *PLoS Comput Biol*, 14(1), e1005941 (2018).
+[^1]: Dignon, G. L., *et al.*,  *PLoS Comput Biol*, 14(1), e1005941 (2018).
 
-[^2] Tan, C. & Takada, S., *J Chem Theory Comput* 14, 3877–3889 (2018).
+[^2]: Tan, C. & Takada, S., *J Chem Theory Comput* 14, 3877–3889 (2018).
 
-[^3] Niina, T., Brandani, G. B., Tan, C. & Takada, S., *PLOS Comput Biol* 13, e1005880 (2017).
+[^3]: Niina, T., Brandani, G. B., Tan, C. & Takada, S., *PLOS Comput Biol* 13, e1005880 (2017).
 
-[^4] Tan, C., Jung, J., Kobayashi, C., & Sugita, Y. (2020). The Journal of Chemical Physics, 153(4), 044110.
+[^4]: Tan, C., Jung, J., Kobayashi, C., & Sugita, Y. (2020). The Journal of Chemical Physics, 153(4), 044110.
 
