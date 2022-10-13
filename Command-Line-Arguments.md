@@ -114,5 +114,5 @@ divid them into groups of "general arguments", "model-specific arguments" and
 
 [^7]: Tan, C. & Takada, S., *J Chem Theory Comput* 14, 3877–3889 (2018).
 
-[^8]: Niina, T., Brandani, G. B., Tan, C. & Takada, S., *PLOS Comput Biol* 13, e1005880 (2017).
+[^8]: Niina, T., Brandani, G. B., Tan, C. & Takada, S., *PLOS Comput Biol* 13, e1005880 (2017). Brandani, G. B., Niina, T., Tan, C. & Takada, S., *Nucleic Acids Res* 46, 6 (2018).
 
