@@ -237,11 +237,11 @@ The `[ angles ]` block contains the following information for each angle (or "1-
 - force coefficient;
 - Gaussian width (only available for function type `21`).
 
-| Type | Interaction type                                                        | Parameters and units                                                          | `printf` format                         |
-|------|-------------------------------------------------------------------------|-------------------------------------------------------------------------------|-----------------------------------------|
-| `1`  | $\sum_{i} k_{i} (\theta_{i} - \theta_{i, 0})^{2}$                       | $\theta_{i, 0}$ ( $^\circ$ ); $k_{i}$ ( $kJ \cdot mol^{-1} rad^{-2}$ )        | `"%10d%10d%10d%5d%15.4E%15.4E\n"`       |
-| `21` | $\sum_{i} \epsilon_{i} \exp(\frac{-(r_{i} - r_{i,0})^{2}}{2w_{i}^{2}})$ | $r_{i, 0}$ ( $nm$ ); $\epsilon_{i}$ ( $kJ \cdot mol^{-1}$ ); $w_{i}$ ( $nm$ ) | `"%10d%10d%10d%5d%15.4E%15.4E%15.4E\n"` |
-| `22` | $\sum_{i} -k_{B}T \ln \frac{P(\theta)}{\sin \theta }$                   |                                                                               | `"%10d%10d%10d%5d\n"`                   |
+| Type | Interaction type                                                                     | Parameters and units                                                          | `printf` format                         |
+|------|--------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|-----------------------------------------|
+| `1`  | $\sum_{i} k_{i} (\theta_{i} - \theta_{i, 0})^{2}$                                    | $\theta_{i, 0}$ ( $^\circ$ ); $k_{i}$ ( $kJ \cdot mol^{-1} rad^{-2}$ )        | `"%10d%10d%10d%5d%15.4E%15.4E\n"`       |
+| `21` | $\displaystyle\sum_{i} \epsilon_{i} \exp(\frac{-(r_{i} - r_{i,0})^{2}}{2w_{i}^{2}})$ | $r_{i, 0}$ ( $nm$ ); $\epsilon_{i}$ ( $kJ \cdot mol^{-1}$ ); $w_{i}$ ( $nm$ ) | `"%10d%10d%10d%5d%15.4E%15.4E%15.4E\n"` |
+| `22` | $\displaystyle\sum_{i} -k_{B}T \ln \frac{P(\theta)}{\sin \theta }$                   |                                                                               | `"%10d%10d%10d%5d\n"`                   |
 
 
 <a id="org7ceb396"></a>
@@ -260,11 +260,11 @@ dihedral angle potential:
 - force coefficient;
 - Gaussian width (for function type `21`, `41`) or periodicity (for function type `1,` `32`).
 
-| Type | "Safe" type | Interaction type                                                            | Parameters and units                                                                       | `printf` format                             |
-|------|-------------|-----------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|---------------------------------------------|
-| `1`  | `32`        | $\sum_{i} k_{i} (1 + \cos ( n (\phi_{i} - \phi_{i, 0}) ) )$                 | $\phi_{i, 0}$ ( $^\circ$ ); $k_{i}$ ( $kJ \cdot mol^{-1}$ ); $n$ (1)                       | `"%10d%10d%10d%10d%5d%15.4E%15.4E%15d\n"`   |
-| `21` | `41`        | $\sum_{i} -\epsilon_{i} \exp(\frac{-(\phi_i - \phi_{i,0})^2}{2\sigma_i^2})$ | $\phi_{i, 0}$ ( $^\circ$ ); $\epsilon_{i}$ ( $kJ \cdot mol^{-1}$ ); $\sigma_{i}$ ( $rad$ ) | `"%10d%10d%10d%10d%5d%15.4E%15.4E%15.4E\n"` |
-| `22` | `52`        | $\sum_{i} -k_{B}T \ln P(\phi)$                                              |                                                                                            | `"%10d%10d%10d%10d%5d\n"`                   |
+| Type | "Safe" type | Interaction type                                                                         | Parameters and units                                                                       | `printf` format                             |
+|------|-------------|------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|---------------------------------------------|
+| `1`  | `32`        | $\sum_{i} k_{i} (1 + \cos ( n (\phi_{i} - \phi_{i, 0}) ) )$                              | $\phi_{i, 0}$ ( $^\circ$ ); $k_{i}$ ( $kJ \cdot mol^{-1}$ ); $n$ (1)                       | `"%10d%10d%10d%10d%5d%15.4E%15.4E%15d\n"`   |
+| `21` | `41`        | $\displaystyle\sum_{i} -\epsilon_{i} \exp(\frac{-(\phi_i - \phi_{i,0})^2}{2\sigma_i^2})$ | $\phi_{i, 0}$ ( $^\circ$ ); $\epsilon_{i}$ ( $kJ \cdot mol^{-1}$ ); $\sigma_{i}$ ( $rad$ ) | `"%10d%10d%10d%10d%5d%15.4E%15.4E%15.4E\n"` |
+| `22` | `52`        | $\sum_{i} -k_{B}T \ln P(\phi)$                                                           |                                                                                            | `"%10d%10d%10d%10d%5d\n"`                   |
 
 Column 2 is the "function type" of the "safe dihedral angle" types designed to
 avoid singularity problems in energy and force calculations [^4].
@@ -283,9 +283,9 @@ pairwise interaction (mainly used for Go-like native contacts):
 - equilibrium value of distance;
 - force coefficient.
 
-| Type | Interaction type                                                                                                | Parameters and units                                             | `printf` format                |
-|------|-----------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|--------------------------------|
-| `2`  | $\sum_{i} \epsilon_{i} ( 5\left(\frac{\sigma_i}{ r_i}\right)^{12} - 6\left(\frac{\sigma_i}{r_i}\right)^{10}  )$ | $\sigma_{i, 0}$ ( $nm$ ); $\epsilon_{i}$ ( $kJ \cdot mol^{-1}$ ) | `"%10d%10d%10d%15.4E%15.4E\n"` |
+| Type | Interaction type                                                                                                             | Parameters and units                                             | `printf` format                |
+|------|------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|--------------------------------|
+| `2`  | $\displaystyle\sum_{i} \epsilon_{i} ( 5\left(\frac{\sigma_i}{ r_i}\right)^{12} - 6\left(\frac{\sigma_i}{r_i}\right)^{10}  )$ | $\sigma_{i, 0}$ ( $nm$ ); $\epsilon_{i}$ ( $kJ \cdot mol^{-1}$ ) | `"%10d%10d%10d%15.4E%15.4E\n"` |
 
 
 <a id="org4bebb17"></a>
@@ -298,9 +298,9 @@ PWMcos-type interaction [^2]:
 - protein residue index;
 - function type (always 1);
 - equilibrium distance;
-- $\theta_1$ (angle Sugar-Base- $C_\alpha$ ) (unit: $^\circ$);
-- $\theta_2$ (angle between Base- $C_\alpha$ and Base $_{-1}$ - Base $_{+1}$ ) (unit: $^\circ$)
-- $\theta_3$ (angle between Base- $C_\alpha$ and $C_{\alpha,+1}$ - $C_{\alpha, -1}$ ) (unit: $^\circ$)
+- $\theta_1$ (angle Sugar - Base - $C_\alpha$ ) (unit: $^\circ$);
+- $\theta_2$ (angle between Base - $C_\alpha$ and Base ${}_{-1}$ - Base ${}_{+1}$ ) (unit: $^\circ$)
+- $\theta_3$ (angle between Base - $C_\alpha$ and $C_{\alpha,+1}$ - $C_{\alpha, -1}$ ) (unit: $^\circ$)
 - $\epsilon_A$ (unit: $k_B T$);
 - $\epsilon_C$ (unit: $k_B T$);
 - $\epsilon_G$ (unit: $k_B T$);
@@ -321,8 +321,8 @@ protein-DNA hydrogen-bond interaction [^3]:
 - protein residue index;
 - function type (always 2);
 - equilibrium distance;
-- $\theta_1$ (angle Sugar-Base- $C_\alpha$) (unit: $^\circ$);
-- $\theta_3$ (angle between Base- $C_\alpha$ and $C_{\alpha,+1}$ - $C_{\alpha, -1}$) (unit: $^\circ$)
+- $\theta_1$ (angle Sugar - Base - $C_\alpha$) (unit: $^\circ$);
+- $\theta_3$ (angle between Base - $C_\alpha$ and $C_{\alpha,+1}$ - $C_{\alpha, -1}$) (unit: $^\circ$)
 - $\epsilon$ (unit: $kcal\cdot mol^{-1}$).
 
 `printf` format: `"%6d %3d %8.5f %8.3f %8.3f %8.3f \n"`.
@@ -383,8 +383,6 @@ the coordinates.  For instance, a format string of `"%5d%5s%5s%5d %18.6f
 
 
 <a id="org2529110"></a>
-
-# References
 
 [^1]: Dignon, G. L., *et al.*,  *PLoS Comput Biol*, 14(1), e1005941 (2018).
 
