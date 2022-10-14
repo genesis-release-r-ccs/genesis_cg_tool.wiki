@@ -56,7 +56,7 @@ this will generate three files:
 
 These files are in the [Gromacs format](https://manual.gromacs.org/documentation/current/reference-manual/topologies/topology-file-formats.html#) with some options specific for
 GENESIS.  You can find a detailed description of the structure of these [File
-Formats](https://github.com/noinil/genesis_cg_tools/wiki/File-formats).
+Formats](File-formats.md).
 
 
 ### Arguments
