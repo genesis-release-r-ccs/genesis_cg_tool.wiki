@@ -1,4 +1,3 @@
-
 Welcome to the `genesis_cg_tools` wiki!
 
 The project is to help you prepare molecular dynamics (MD) files for running coarse-grained (CG) simulations with the software GENESIS.
