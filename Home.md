@@ -33,7 +33,7 @@ This command prints out the basic usage information and a full list of arguments
 
 ### Information Flow
 
-![img](/img/flowchart.png)
+![](/img/flowchart.png)
 
 Basically, the program reads experimental data (usually structural information)
 to generate the CG topology and coordinate files that GENESIS can understand.
