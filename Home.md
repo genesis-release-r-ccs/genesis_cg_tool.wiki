@@ -56,7 +56,7 @@ this will generate three files:
 
 These files are in the [Gromacs format](https://manual.gromacs.org/documentation/current/reference-manual/topologies/topology-file-formats.html#) with some options specific for
 GENESIS.  You can find a detailed description of the structure of these [File
-Formats](File-formats.md).
+Formats](File-formats).
 
 
 ### Arguments
@@ -64,5 +64,5 @@ Formats](File-formats.md).
 `aa_2_cg.jl` accepts arguments from either the command-line or a
 `toml`-format configuration file.  For example, with the "`-v`" (or
 "`--verbose`") option, more information will be printed to the standard
-output.  Here is a detailed description of [Command Line Arguments](Command-Line-Arguments.md).
+output.  Here is a detailed description of [Command Line Arguments](Command-Line-Arguments).
 
