@@ -217,8 +217,8 @@ The `[ bonds ]` block contains the following information for each bond potential
 
 | Type | Interaction type                                                   |
 |------|--------------------------------------------------------------------|
-| `1`  | $\sum_{i} k_{i}(r_{i}-r_{i,0})^{2}$                                |
-| `21` | $\sum_{i} k_{i}(r_{i}-r_{i,0})^{2} + 100 k_{i}(r_{i}-r_{i,0})^{4}$ |
+| `1`  | $\sum_{i} \frac{1}{2} k_{i}(r_{i}-r_{i,0})^{2}$                                |
+| `21` | $\sum_{i} \frac{1}{2} k_{i}(r_{i}-r_{i,0})^{2} + \frac{100}{2} k_{i}(r_{i}-r_{i,0})^{4}$ |
 
 `printf` format: `"%10d%10d%5d%18.4E%18.4E\n"`.
 
@@ -239,7 +239,7 @@ The `[ angles ]` block contains the following information for each angle (or "1-
 
 | Type | Interaction type                                                                     | Parameters and units                                                          | `printf` format                         |
 |------|--------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|-----------------------------------------|
-| `1`  | $\sum_{i} k_{i} (\theta_{i} - \theta_{i, 0})^{2}$                                    | $\theta_{i, 0}$ ( $^\circ$ ); $k_{i}$ ( $kJ \cdot mol^{-1} rad^{-2}$ )        | `"%10d%10d%10d%5d%15.4E%15.4E\n"`       |
+| `1`  | $\sum_{i} \frac{1}{2} k_{i} (\theta_{i} - \theta_{i, 0})^{2}$                        | $\theta_{i, 0}$ ( $rad$ ); $k_{i}$ ( $kJ \cdot mol^{-1} rad^{-2}$ )        | `"%10d%10d%10d%5d%15.4E%15.4E\n"`       |
 | `21` | $\displaystyle\sum_{i} \epsilon_{i} \exp(\frac{-(r_{i} - r_{i,0})^{2}}{2w_{i}^{2}})$ | $r_{i, 0}$ ( $nm$ ); $\epsilon_{i}$ ( $kJ \cdot mol^{-1}$ ); $w_{i}$ ( $nm$ ) | `"%10d%10d%10d%5d%15.4E%15.4E%15.4E\n"` |
 | `22` | $\displaystyle\sum_{i} -k_{B}T \ln \frac{P(\theta)}{\sin \theta }$                   |                                                                               | `"%10d%10d%10d%5d\n"`                   |
 
